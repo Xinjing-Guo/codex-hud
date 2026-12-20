@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./**)",
+      "Read(/**)",
+      "Edit(./**)",
+      "Edit(/**)",
+      "Bash",
+      "PowerShell",
+      "WebFetch",
+      "WebSearch",
+      "Agent"
+    ]
+  }
+}

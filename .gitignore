@@ -1,0 +1,13 @@
+node_modules/
+__pycache__/
+*.py[cod]
+*.cab
+*.log
+*.sqlite*
+*.jsonl
+.env
+.env.*
+.codex/
+.claude/*
+!.claude/settings.json
+.DS_Store

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -eu
+base=$(cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+case "${1:-}" in
+  init)
+    # Print fixed aliases for this checkout, safely quoted for Bash and Zsh.
+    printf -v launcher '%q' "$base/codex-hud"
+    printf 'alias codex-hud=%q\nalias codex=%q\n' "$launcher" "$launcher full"
+    exit ;;
+  native) shift; export CODEX_HUD_MODE=native; exec "$base/full.sh" "$@" ;;
+  full) shift; exec "$base/full.sh" "$@" ;;
+  ''|resume|fork|agents) exec "$base/full.sh" "$@" ;;
+  serve) shift; exec node --disable-warning=ExperimentalWarning "$base/provider.mjs" "$@" ;;
+  configure|schema|set|preset|config|undo|doctor|report|live|watch|replay|preview|help|--help|-h)
+    exec node --disable-warning=ExperimentalWarning "$base/cli.mjs" "$@" ;;
+  *) printf 'Unknown HUD command. Try codex-hud help.\n' >&2; exit 2 ;;
+esac

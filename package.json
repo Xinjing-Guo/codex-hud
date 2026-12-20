@@ -1,0 +1,19 @@
+{
+  "type": "module",
+  "private": true,
+  "name": "codex-native-hud",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.mjs"
+  },
+  "description": "Live terminal HUD for Codex CLI with context, quota, Git, tools and agent activity",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Xinjing-Guo/codex-hud.git"
+  },
+  "author": "Xinjing-Guo"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex HUD"
+  short_description: "查看并调整 Codex 终端状态栏的上下文、额度、工具和任务进度"
+  default_prompt: "用 $hud 检查当前会话的上下文和工具调用是否在页脚显示。"
